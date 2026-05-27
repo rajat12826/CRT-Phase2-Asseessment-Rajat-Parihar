@@ -1,0 +1,12 @@
+spring:
+  cloud:
+    gateway:
+      routes:
+        - id: order-service-route
+          uri: lb://order-service
+          predicates:
+            - Path=/api/orders/**
+        - id: user-service-route
+          uri: lb://user-service
+          predicates:
+            - Path=/api/users/**
